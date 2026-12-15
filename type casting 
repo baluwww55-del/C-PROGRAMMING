@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int main() {
+    double price = 99.95;
+    
+    // Explicit narrowing cast: truncates the decimal part (.95)
+    int whole_price = (int)price; 
+
+    printf("Original double: %.2f\n", price);
+    printf("Narrowed int:    %d\n", whole_price); // Output: 99
+
+    return 0;
+}
