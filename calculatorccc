@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+int main() {
+    char operator;
+    double num1, num2, result;
+
+    // 1. Get operator from user
+    printf("Enter an operator (+, -, *, /): ");
+    scanf(" %c", &operator); // Note the space before %c to skip any leftover newline
+
+    // 2. Get two numbers from user
+    printf("Enter two operands: ");
+    if (scanf("%lf %lf", &num1, &num2) != 2) {
+        printf("Error: Invalid number input.\n");
+        return 1;
+    }
+
+    // 3. Perform calculation
+    switch (operator) {
+        case '+':
+            result = num1 + num2;
+            printf("%.2lf + %.2lf = %.2lf\n", num1, num2, result);
+            break;
+
+        case '-':
+            result = num1 - num2;
+            printf("%.2lf - %.2lf = %.2lf\n", num1, num2, result);
+            break;
+
+        case '*':
+            result = num1 * num2;
+            printf("%.2lf * %.2lf = %.2lf\n", num1, num2, result);
+            break;
+
+        case '/':
+            if (num2 == 0) {
+                printf("Error: Division by zero is not allowed.\n");
+            } else {
+                result = num1 / num2;
+                printf("%.2lf / %.2lf = %.2lf\n", num1, num2, result);
+            }
+            break;
+
+        default:
+            printf("Error: Invalid operator '%c'. Please use +, -, *, or /.\n", operator);
+            break;
+    }
+
+    return 0;
+}
