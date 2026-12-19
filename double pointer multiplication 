@@ -1,0 +1,96 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Allocate a 2D matrix (rows x cols) using double pointers
+int** allocate_matrix(int rows, int cols) {
+    int **matrix = (int**)malloc(rows * sizeof(int*));
+    if (!matrix) {
+        printf("Memory allocation failed!\n");
+        exit(1);
+    }
+
+    for (int i = 0; i < rows; i++) {
+        matrix[i] = (int*)malloc(cols * sizeof(int));
+        if (!matrix[i]) {
+            printf("Memory allocation failed!\n");
+            exit(1);
+        }
+    }
+    return matrix;
+}
+
+// Free memory allocated for a 2D matrix
+void free_matrix(int **matrix, int rows) {
+    for (int i = 0; i < rows; i++) {
+        free(matrix[i]);
+    }
+    free(matrix);
+}
+
+// Read elements into the matrix using pointer arithmetic
+void input_matrix(int **matrix, int rows, int cols, char name) {
+    printf("\nEnter elements of Matrix %c (%dx%d):\n", name, rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", (*(matrix + i) + j)); // Same as &matrix[i][j]
+        }
+    }
+}
+
+// Multiply two matrices: C = A * B
+void multiply_matrices(int **A, int **B, int **C, int r1, int c1, int c2) {
+    for (int i = 0; i < r1; i++) {
+        for (int j = 0; j < c2; j++) {
+            *(*(C + i) + j) = 0; // Initialize cell to 0
+            for (int k = 0; k < c1; k++) {
+                // Equivalent to: C[i][j] += A[i][k] * B[k][j];
+                *(*(C + i) + j) += (*(*(A + i) + k)) * (*(*(B + k) + j));
+            }
+        }
+    }
+}
+
+// Print the matrix
+void print_matrix(int **matrix, int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%d\t", *(*(matrix + i) + j));
+        }
+        printf("\n");
+    }
+}
+
+int main(void) {
+    int r1, c1, r2, c2;
+
+    printf("Enter rows and columns for Matrix A: ");
+    scanf("%d %d", &r1, &c1);
+
+    printf("Enter rows and columns for Matrix B: ");
+    scanf("%d %d", &r2, &c2);
+
+    // Matrix multiplication rule: columns of A must equal rows of B
+    if (c1 != r2) {
+        printf("Error: Matrix multiplication not possible (c1 must equal r2).\n");
+        return 1;
+    }
+
+    int **A = allocate_matrix(r1, c1);
+    int **B = allocate_matrix(r2, c2);
+    int **C = allocate_matrix(r1, c2);
+
+    input_matrix(A, r1, c1, 'A');
+    input_matrix(B, r2, c2, 'B');
+
+    multiply_matrices(A, B, C, r1, c1, c2);
+
+    printf("\nResultant Matrix (A x B):\n");
+    print_matrix(C, r1, c2);
+
+    // Clean up heap memory
+    free_matrix(A, r1);
+    free_matrix(B, r2);
+    free_matrix(C, r1);
+
+    return 0;
+}
