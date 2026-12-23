@@ -1,0 +1,72 @@
+internal final class PalindromeCheckerJob
+{
+    /// <summary>
+    /// Checks whether a string is a palindrome (case-insensitive).
+    /// </summary>
+    public static boolean isStringPalindrome(str _text)
+    {
+        // Convert to lowercase and remove leading/trailing spaces
+        str cleaned = strLwr(strLRTrim(_text));
+        str reversed = "";
+        int len = strLen(cleaned);
+        int i;
+
+        for (i = len; i >= 1; i--)
+        {
+            reversed += subStr(cleaned, i, 1);
+        }
+
+        return (cleaned == reversed);
+    }
+
+    /// <summary>
+    /// Checks whether a positive integer is a palindrome.
+    /// </summary>
+    public static boolean isNumberPalindrome(int _num)
+    {
+        if (_num < 0)
+        {
+            return false;
+        }
+
+        int original = _num;
+        int reversed = 0;
+        int remainder;
+
+        while (_num != 0)
+        {
+            remainder = _num mod 10;
+            reversed  = (reversed * 10) + remainder;
+            _num      = _num div 10;
+        }
+
+        return (original == reversed);
+    }
+
+    /// <summary>
+    /// Runs the class with the specified arguments.
+    /// </summary>
+    public static void main(Args _args)
+    {
+        str testStr = "Madam";
+        int testNum = 12321;
+
+        if (PalindromeCheckerJob::isStringPalindrome(testStr))
+        {
+            info(strFmt("'%1' is a palindrome.", testStr));
+        }
+        else
+        {
+            info(strFmt("'%1' is NOT a palindrome.", testStr));
+        }
+
+        if (PalindromeCheckerJob::isNumberPalindrome(testNum))
+        {
+            info(strFmt("%1 is a palindrome.", testNum));
+        }
+        else
+        {
+            info(strFmt("%1 is NOT a palindrome.", testNum));
+        }
+    }
+}
